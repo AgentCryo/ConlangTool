@@ -1,0 +1,772 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1100"
+             d:DesignHeight="900"
+             x:Class="ConlangTool2.Views.PhoneticsView"
+             Background="Transparent">
+    <StackPanel Spacing="8" Margin="10">
+        
+        <!-- ========================= -->
+        <!--        VOWEL CHART        -->
+        <!-- ========================= -->
+        <Border BorderBrush="Gray"
+                BorderThickness="2"
+                Padding="16"
+                CornerRadius="8">
+            <StackPanel>
+                <TextBlock Text="IPA Vowel Chart"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Margin="0 0 0 16"/>
+
+                <Grid ColumnDefinitions="*,*,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" x:Name="VowelGrid">
+
+                    <!-- Header -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Column="0">
+                        <TextBlock Text="Front" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Column="1">
+                        <TextBlock Text="Central" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Column="2">
+                        <TextBlock Text="Back" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+
+                    <!-- Close -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="1" Grid.Column="0">
+                        <TextBlock Text="i   y" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="1" Grid.Column="1">
+                        <TextBlock Text="ɨ   ʉ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="1" Grid.Column="2">
+                        <TextBlock Text="ɯ   u" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+
+                    <!-- Near-close (ɪ, ʏ, ʊ) -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="2" Grid.Column="0">
+                        <TextBlock Text="ɪ   ʏ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="2" Grid.Column="1">
+                        <TextBlock Text="" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="2" Grid.Column="2">
+                        <TextBlock Text="ʊ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+
+                    <!-- Close-mid -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="3" Grid.Column="0">
+                        <TextBlock Text="e   ø" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="3" Grid.Column="1">
+                        <TextBlock Text="ɘ   ɵ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="3" Grid.Column="2">
+                        <TextBlock Text="ɤ   o" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+
+                    <!-- Mid (schwa) -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="4" Grid.Column="0">
+                        <TextBlock Text="" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="4" Grid.Column="1">
+                        <TextBlock Text="ə   ɐ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="4" Grid.Column="2">
+                        <TextBlock Text="" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+
+                    <!-- Open-mid -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="5" Grid.Column="0">
+                        <TextBlock Text="ɛ   œ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="5" Grid.Column="1">
+                        <TextBlock Text="ɜ   ɞ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="5" Grid.Column="2">
+                        <TextBlock Text="ʌ   ɔ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+
+                    <!-- Open (æ, a, ɶ, ɑ, ɒ) -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="6" Grid.Column="0">
+                        <TextBlock Text="æ   a   ɶ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="6" Grid.Column="1">
+                        <TextBlock Text="" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Grid.Row="6" Grid.Column="2">
+                        <TextBlock Text="ɑ   ɒ" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Border>
+
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- ========================= -->
+        <!--   PULMONIC CONSONANTS     -->
+        <!-- ========================= -->
+        <Border BorderBrush="Gray"
+                BorderThickness="2"
+                Padding="16"
+                CornerRadius="8">
+
+            <Border.Styles>
+                <Style Selector="TextBlock">
+                    <Setter Property="Foreground" Value="Black"/>
+                </Style>
+            </Border.Styles>
+
+            <StackPanel>
+                <TextBlock Text="Pulmonic Consonants"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           Margin="0 0 0 16"/>
+                
+                <!-- 1 wide column for manner + 2 per place (11 places) = 23 columns -->
+                <Grid x:Name="PulmonicGrid">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2.8*"/> <!-- Manner (extra space) -->
+                        <ColumnDefinition/><ColumnDefinition/> <!-- Bilabial -->
+                        <ColumnDefinition Width="1.1*"/><ColumnDefinition/> <!-- Labiodental -->
+                        <ColumnDefinition/><ColumnDefinition/> <!-- Dental -->
+                        <ColumnDefinition/><ColumnDefinition/> <!-- Alveolar -->
+                        <ColumnDefinition Width="1.2*"/><ColumnDefinition/> <!-- Postalveolar -->
+                        <ColumnDefinition/><ColumnDefinition/> <!-- Retroflex -->
+                        <ColumnDefinition/><ColumnDefinition/> <!-- Palatal -->
+                        <ColumnDefinition/><ColumnDefinition/> <!-- Velar -->
+                        <ColumnDefinition/><ColumnDefinition/> <!-- Uvular -->
+                        <ColumnDefinition Width="1.1*"/><ColumnDefinition/> <!-- Pharyngeal -->
+                        <ColumnDefinition/><ColumnDefinition/> <!-- Glottal -->
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- Header -->
+                        <RowDefinition Height="Auto"/> <!-- Plosive -->
+                        <RowDefinition Height="Auto"/> <!-- Nasal -->
+                        <RowDefinition Height="Auto"/> <!-- Trill -->
+                        <RowDefinition Height="Auto"/> <!-- Tap/Flap -->
+                        <RowDefinition Height="Auto"/> <!-- Fricative -->
+                        <RowDefinition Height="Auto"/> <!-- Lateral fricative -->
+                        <RowDefinition Height="Auto"/> <!-- Approximant -->
+                        <RowDefinition Height="Auto"/> <!-- Lateral -->
+                    </Grid.RowDefinitions>
+
+                    <!-- HEADER -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="0" CornerRadius="8,0,0,0">
+                        <TextBlock Text="Manner" HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Place headers -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2">
+                        <TextBlock Text="Bilabial" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="2">
+                        <TextBlock Text="Labiodental" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="5" Grid.ColumnSpan="2">
+                        <TextBlock Text="Dental" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="7" Grid.ColumnSpan="2">
+                        <TextBlock Text="Alveolar" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="9" Grid.ColumnSpan="2">
+                        <TextBlock Text="Postalveolar" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="11" Grid.ColumnSpan="2">
+                        <TextBlock Text="Retroflex" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="13" Grid.ColumnSpan="2">
+                        <TextBlock Text="Palatal" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="15" Grid.ColumnSpan="2">
+                        <TextBlock Text="Velar" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="17" Grid.ColumnSpan="2">
+                        <TextBlock Text="Uvular" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="19" Grid.ColumnSpan="2">
+                        <TextBlock Text="Pharyngeal" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="0" Grid.Column="21" Grid.ColumnSpan="2" CornerRadius="0,8,0,0">
+                        <TextBlock Text="Glottal" HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- ========================= -->
+                    <!--          PLOSIVES         -->
+                    <!-- ========================= -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="1" Grid.Column="0">
+                        <TextBlock Text="Plosive"/>
+                    </Border>
+
+                    <!-- Bilabial -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="1">
+                        <TextBlock Text="p"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="2">
+                        <TextBlock Text="b"/>
+                    </Border>
+
+                    <!-- Labiodental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="1" Grid.Column="3"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="1" Grid.Column="4"/>
+
+                    <!-- Dental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="5">
+                        <TextBlock Text="t̪"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="6">
+                        <TextBlock Text="d̪"/>
+                    </Border>
+
+                    <!-- Alveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="7">
+                        <TextBlock Text="t"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="8">
+                        <TextBlock Text="d"/>
+                    </Border>
+
+                    <!-- Postalveolar (impossible) -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="1" Grid.Column="9"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="1" Grid.Column="10"/>
+
+                    <!-- Retroflex -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="11">
+                        <TextBlock Text="ʈ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="12">
+                        <TextBlock Text="ɖ"/>
+                    </Border>
+
+                    <!-- Palatal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="13">
+                        <TextBlock Text="c"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="14">
+                        <TextBlock Text="ɟ"/>
+                    </Border>
+
+                    <!-- Velar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="15">
+                        <TextBlock Text="k"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="16">
+                        <TextBlock Text="g"/>
+                    </Border>
+
+                    <!-- Uvular -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="17">
+                        <TextBlock Text="q"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="18">
+                        <TextBlock Text="ɢ"/>
+                    </Border>
+
+                    <!-- Pharyngeal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="1" Grid.Column="19"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="1" Grid.Column="20"/>
+
+                    <!-- Glottal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="1" Grid.Column="21">
+                        <TextBlock Text="ʔ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="1" Grid.Column="22"/>
+
+                    <!-- ========================= -->
+                    <!--           NASALS          -->
+                    <!-- ========================= -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="2" Grid.Column="0">
+                        <TextBlock Text="Nasal"/>
+                    </Border>
+
+                    <!-- Bilabial -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="1"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="2" Grid.Column="2">
+                        <TextBlock Text="m"/>
+                    </Border>
+
+                    <!-- Labiodental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="3"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="2" Grid.Column="4">
+                        <TextBlock Text="ɱ"/>
+                    </Border>
+
+                    <!-- Dental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="5"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="2" Grid.Column="6">
+                        <TextBlock Text="n̪"/>
+                    </Border>
+
+                    <!-- Alveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="7"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="2" Grid.Column="8">
+                        <TextBlock Text="n"/>
+                    </Border>
+
+                    <!-- Postalveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="9"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="10"/>
+
+                    <!-- Retroflex -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="11"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="2" Grid.Column="12">
+                        <TextBlock Text="ɳ"/>
+                    </Border>
+
+                    <!-- Palatal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="13"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="2" Grid.Column="14">
+                        <TextBlock Text="ɲ"/>
+                    </Border>
+
+                    <!-- Velar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="15"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="2" Grid.Column="16">
+                        <TextBlock Text="ŋ"/>
+                    </Border>
+
+                    <!-- Uvular -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="2" Grid.Column="17"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="2" Grid.Column="18">
+                        <TextBlock Text="ɴ"/>
+                    </Border>
+
+                    <!-- Pharyngeal, Glottal (impossible) -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="2" Grid.Column="19"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="2" Grid.Column="20"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="2" Grid.Column="21"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="2" Grid.Column="22"/>
+
+                    <!-- ========================= -->
+                    <!--           TRILLS          -->
+                    <!-- ========================= -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="3" Grid.Column="0">
+                        <TextBlock Text="Trill"/>
+                    </Border>
+
+                    <!-- Bilabial -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="1"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="3" Grid.Column="2">
+                        <TextBlock Text="ʙ"/>
+                    </Border>
+
+                    <!-- Labiodental, Dental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="3"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="4"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="5"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="6"/>
+
+                    <!-- Alveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="7"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="3" Grid.Column="8">
+                        <TextBlock Text="r"/>
+                    </Border>
+
+                    <!-- Postalveolar, Retroflex, Palatal, Velar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="9"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="10"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="11"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="12"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="13"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="14"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="3" Grid.Column="15"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="3" Grid.Column="16"/>
+
+                    <!-- Uvular -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="17"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="3" Grid.Column="18">
+                        <TextBlock Text="ʀ"/>
+                    </Border>
+
+                    <!-- Pharyngeal, Glottal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="19"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="3" Grid.Column="20"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="3" Grid.Column="21"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="3" Grid.Column="22"/>
+
+                    <!-- ========================= -->
+                    <!--         TAP/FLAP          -->
+                    <!-- ========================= -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="4" Grid.Column="0">
+                        <TextBlock Text="Tap/Flap"/>
+                    </Border>
+
+                    <!-- Alveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="7"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="4" Grid.Column="8">
+                        <TextBlock Text="ɾ"/>
+                    </Border>
+
+                    <!-- Retroflex -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="11"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="4" Grid.Column="12">
+                        <TextBlock Text="ɽ"/>
+                    </Border>
+
+                    <!-- Others -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="1"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="2"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="3"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="4"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="5"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="6"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="9"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="10"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="13"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="14"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="4" Grid.Column="15"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="4" Grid.Column="16"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="17"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="18"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="19"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="4" Grid.Column="20"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="4" Grid.Column="21"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="4" Grid.Column="22"/>
+
+                    <!-- ========================= -->
+                    <!--         FRICATIVES         -->
+                    <!-- ========================= -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="5" Grid.Column="0">
+                        <TextBlock Text="Fricative"/>
+                    </Border>
+
+                    <!-- Bilabial -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="1">
+                        <TextBlock Text="ɸ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="2">
+                        <TextBlock Text="β"/>
+                    </Border>
+
+                    <!-- Labiodental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="3">
+                        <TextBlock Text="f"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="4">
+                        <TextBlock Text="v"/>
+                    </Border>
+
+                    <!-- Dental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="5">
+                        <TextBlock Text="θ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="6">
+                        <TextBlock Text="ð"/>
+                    </Border>
+
+                    <!-- Alveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="7">
+                        <TextBlock Text="s"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="8">
+                        <TextBlock Text="z"/>
+                    </Border>
+
+                    <!-- Postalveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="9">
+                        <TextBlock Text="ʃ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="10">
+                        <TextBlock Text="ʒ"/>
+                    </Border>
+
+                    <!-- Retroflex -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="11">
+                        <TextBlock Text="ʂ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="12">
+                        <TextBlock Text="ʐ"/>
+                    </Border>
+
+                    <!-- Palatal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="13">
+                        <TextBlock Text="ç"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="14">
+                        <TextBlock Text="ʝ"/>
+                    </Border>
+
+                    <!-- Velar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="15">
+                        <TextBlock Text="x"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="16">
+                        <TextBlock Text="ɣ"/>
+                    </Border>
+
+                    <!-- Uvular -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="17">
+                        <TextBlock Text="χ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="18">
+                        <TextBlock Text="ʁ"/>
+                    </Border>
+
+                    <!-- Pharyngeal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="19">
+                        <TextBlock Text="ħ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="20">
+                        <TextBlock Text="ʕ"/>
+                    </Border>
+
+                    <!-- Glottal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="21">
+                        <TextBlock Text="h"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="5" Grid.Column="22">
+                        <TextBlock Text="ɦ"/>
+                    </Border>
+                    
+                    <!-- ========================= -->
+                    <!--     LATERAL FRICATIVES    -->
+                    <!-- ========================= -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="6" Grid.Column="0">
+                        <TextBlock Text="Lateral fricative"/>
+                    </Border>
+
+                    <!-- Bilabial -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="6" Grid.Column="1"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="6" Grid.Column="2"/>
+
+                    <!-- Labiodental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="6" Grid.Column="3"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="6" Grid.Column="4"/>
+
+                    <!-- Dental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="5"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="6"/>
+
+                    <!-- Alveolar (ɬ, ɮ) -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="6" Grid.Column="7">
+                        <TextBlock Text="ɬ"/>
+                    </Border>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="6" Grid.Column="8">
+                        <TextBlock Text="ɮ"/>
+                    </Border>
+
+                    <!-- Postalveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="9"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="10"/>
+
+                    <!-- Retroflex -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="11"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="12"/>
+
+                    <!-- Palatal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="13"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="14"/>
+
+                    <!-- Velar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="15"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="16"/>
+
+                    <!-- Uvular -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="17"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="6" Grid.Column="18"/>
+
+                    <!-- Pharyngeal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="6" Grid.Column="19"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="6" Grid.Column="20"/>
+
+                    <!-- Glottal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="6" Grid.Column="21"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="6" Grid.Column="22"/>
+
+                    <!-- ========================= -->
+                    <!--       APPROXIMANTS        -->
+                    <!-- ========================= -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="7" Grid.Column="0">
+                        <TextBlock Text="Approximant"/>
+                    </Border>
+
+                    <!-- Labiodental -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="3"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="7" Grid.Column="4">
+                        <TextBlock Text="ʋ"/>
+                    </Border>
+
+                    <!-- Alveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="7"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="7" Grid.Column="8">
+                        <TextBlock Text="ɹ"/>
+                    </Border>
+
+                    <!-- Retroflex -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="11"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="7" Grid.Column="12">
+                        <TextBlock Text="ɻ"/>
+                    </Border>
+
+                    <!-- Palatal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="13"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="7" Grid.Column="14">
+                        <TextBlock Text="j"/>
+                    </Border>
+
+                    <!-- Velar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="15"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="7" Grid.Column="16">
+                        <TextBlock Text="ɰ"/>
+                    </Border>
+
+                    <!-- Others -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="1"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="2"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="5"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="6"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="9"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="10"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="17"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="18"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="19"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="7" Grid.Column="20"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="7" Grid.Column="21"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="7" Grid.Column="22"/>
+
+                    <!-- ========================= -->
+                    <!--   LATERAL APPROXIMANTS    -->
+                    <!-- ========================= -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEEEEE" Grid.Row="8" Grid.Column="0" CornerRadius="0,0,0,8">
+                        <TextBlock Text="Lateral"/>
+                    </Border>
+
+                    <!-- Alveolar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="7"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="8" Grid.Column="8">
+                        <TextBlock Text="l"/>
+                    </Border>
+
+                    <!-- Retroflex -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="11"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="8" Grid.Column="12">
+                        <TextBlock Text="ɭ"/>
+                    </Border>
+
+                    <!-- Palatal -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="13"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="8" Grid.Column="14">
+                        <TextBlock Text="ʎ"/>
+                    </Border>
+
+                    <!-- Velar -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="15"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#B0FFB0" Grid.Row="8" Grid.Column="16">
+                        <TextBlock Text="ʟ"/>
+                    </Border>
+
+                    <!-- Others -->
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="8" Grid.Column="1"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="8" Grid.Column="2"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="8" Grid.Column="3"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="8" Grid.Column="4"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="5"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="6"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="9"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="10"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="17"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#EEFFEA" Grid.Row="8" Grid.Column="18"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="8" Grid.Column="19"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="8" Grid.Column="20"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="8" Grid.Column="21"/>
+                    <Border BorderBrush="#555" BorderThickness="1" Padding="6" Background="#D0D0D0" Grid.Row="8" Grid.Column="22" CornerRadius="0,0,8,0"/>
+
+                </Grid>
+            </StackPanel>
+        </Border>
+        
+        <Border BorderBrush="Gray" BorderThickness="2" Padding="16" CornerRadius="8" Margin="0 2 0 0">
+            <StackPanel>
+                <TextBlock Text="Diphthongs"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Margin="0 0 0 16"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="4" x:Name="DiphthongsPanel" Margin="10"/>
+            </StackPanel>
+        </Border>        
+        
+        <Border BorderBrush="Gray" BorderThickness="2" Padding="16" CornerRadius="8" Margin="0 2 0 0">
+            <StackPanel>
+                <TextBlock Text="Diacritics"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Margin="0 0 0 16"/>
+                <StackPanel Orientation="Horizontal" Spacing="4" x:Name="DiacriticsPanel" Margin="10"/>
+            </StackPanel>
+        </Border>    
+        
+        <Border BorderBrush="Gray" BorderThickness="2" Padding="16" CornerRadius="8" Margin="0 2 0 0">
+            <StackPanel>
+                <TextBlock Text="Other"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Margin="0 0 0 16"/>
+                <StackPanel Orientation="Horizontal" Spacing="4" x:Name="OtherPanel" Margin="10"/>
+            </StackPanel>
+        </Border>    
+        
+        <Border BorderBrush="Gray" BorderThickness="2" Padding="16" CornerRadius="8" Margin="0 2 0 0">
+            <StackPanel>
+                <TextBlock Text="NonPulmonic"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Margin="0 0 0 16"/>
+                <StackPanel Orientation="Horizontal" Spacing="4" x:Name="NonPulmonicPanel" Margin="10"/>
+            </StackPanel>
+        </Border>    
+        
+        <Border BorderBrush="Gray" BorderThickness="2" Padding="16" CornerRadius="8" Margin="0 2 0 0">
+            <StackPanel>
+                <TextBlock Text="Suprasegmentals"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Margin="0 0 0 16"/>
+                <StackPanel Orientation="Horizontal" Spacing="4" x:Name="SuprasegmentalsPanel" Margin="10"/>
+            </StackPanel>
+        </Border>    
+        
+        <GroupBox Header="Add/Remove Phoneme/Sound" Margin="0 0 0 4">
+            <StackPanel Margin="10">
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBox x:Name="AddSymbolBox"
+                             Width="120"
+                             Margin="4"
+                             MinHeight="45"/>
+
+                    <ComboBox x:Name="KnownSoundsDropdown"
+                              Width="150"
+                              Margin="4"
+                              MinHeight="45"/>
+                </StackPanel>
+
+                <!-- DIACRITIC BUILDER -->
+                <WrapPanel x:Name="DiacriticBuilderPanel"
+                           Margin="4"/>
+
+                <!-- BUTTONS -->
+                <StackPanel Orientation="Horizontal" Margin="4">
+                    <Button x:Name="AddPhoneticButton"
+                            Content="Add"
+                            Margin="4"/>
+
+                    <Button x:Name="AddAnywayButton"
+                            Content="Add Anyway"
+                            Margin="4"/>
+
+                    <Button x:Name="RemovePhoneticButton"
+                            Content="Remove"
+                            Margin="4"/>
+                </StackPanel>
+
+            </StackPanel>
+        </GroupBox>
+        
+    </StackPanel>
+</UserControl>

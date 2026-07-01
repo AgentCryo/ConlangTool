@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:ConlangTool2.Views"
+        mc:Ignorable="d"
+        d:DesignWidth="1000"
+        d:DesignHeight="700"
+        x:Class="ConlangTool2.Windows.LanguageEditingWindow"
+        Title="Language Editor">
+
+    <TabControl>
+
+        <!-- PHONETICS -->
+        <TabItem Header="Phonetics">
+            <ScrollViewer>
+                <views:PhoneticsView/>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- PHONOTACTICS -->
+        <TabItem Header="Phonotactics">
+            <Grid>
+                <TextBlock Text="Phonotactics editor coming soon..."
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Opacity="0.6"/>
+            </Grid>
+        </TabItem>
+
+        <!-- LEXICON -->
+        <TabItem Header="Lexicon">
+            <Grid>
+                <TextBlock Text="Lexicon editor coming soon..."
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Opacity="0.6"/>
+            </Grid>
+        </TabItem>
+
+    </TabControl>
+</Window>

@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:ConlangTool2.Views"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="ConlangTool2.MainWindow"
+        Title="ConlangTool2">
+        
+        <ScrollViewer>
+                <Grid Margin="10,0">
+                        <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock FontSize="20" Margin="4">Welcome to AgentCryo's conlang development tool.</TextBlock>
+                        
+                        <Border BorderBrush="Gray"
+                                BorderThickness="2"
+                                CornerRadius="16"
+                                Grid.Row="1"
+                                ClipToBounds="True" Margin="4">
+
+                                <ListBox x:Name="RecentLanguageProjectsListBox" CornerRadius="16"/>
+                        </Border>
+                        
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="CreateNewProject" Margin="4">Create New Project</Button>
+                                <Button x:Name="LoadProject" Margin="4">Load Project</Button>
+                        </StackPanel>
+                </Grid>
+        </ScrollViewer>
+        
+</Window>
